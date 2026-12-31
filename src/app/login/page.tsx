@@ -1,18 +1,26 @@
-import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { LoginForm } from "./login-form";
 
-export default function LoginPage() {
+type LoginPageProps = {
+  searchParams: Promise<{ status?: string }>;
+};
+
+export const instant = false;
+
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const { status } = await searchParams;
+
   return (
     <>
       <SiteHeader />
-      <main className="simple-page">
+      <main className="simple-page auth-page">
         <p className="section-label">Student access</p>
         <h1>Enter HUSH.</h1>
-        <form className="support-form" style={{ maxWidth: 620, color: "var(--charcoal)", borderColor: "var(--charcoal)" }}>
-          <label htmlFor="email">School email</label>
-          <input id="email" type="email" placeholder="name@school.edu" style={{ width: "100%", padding: 14, border: "1px solid var(--charcoal)" }} />
-          <button className="button" type="button" style={{ marginTop: 18 }}>Continue <ArrowRight size={18} /></button>
-        </form>
+        <LoginForm
+          authConfigured={isSupabaseConfigured()}
+          confirmationStatus={status}
+        />
       </main>
     </>
   );

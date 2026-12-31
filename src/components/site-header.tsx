@@ -29,9 +29,14 @@ export function SiteHeader({ hideBrand = false, dark = false }: { hideBrand?: bo
           </Link>
         ))}
       </nav>
-      <Link href="/support" className="header-support">
-        Get support
-      </Link>
+      <div className="header-actions">
+        <Link href="/login" className="header-login">
+          Log in
+        </Link>
+        <Link href="/support" className="header-support">
+          Get support
+        </Link>
+      </div>
       <button
         className="menu-button"
         type="button"
@@ -48,6 +53,13 @@ export function SiteHeader({ hideBrand = false, dark = false }: { hideBrand?: bo
               {link.label}
             </Link>
           ))}
+          <Link
+            href="/login"
+            className="mobile-login"
+            onClick={() => setOpen(false)}
+          >
+            Log in
+          </Link>
         </nav>
       )}
     </header>
