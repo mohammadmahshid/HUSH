@@ -1699,3 +1699,54 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .support-meta { left: 20px; right: 20px; gap: 8px; font-size: 8px; letter-spacing: .08em; }
   .support-immersive .support-actions { gap: 8px; }
 }
+
+@media (max-width: 900px) {
+  .prevent-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prevent-hero h1 {
+    font-size: clamp(68px, 12vw, 110px);
+  }
+  .prevent-scene {
+    inset-inline-start: 0;
+  }
+  .simple-grid {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .prevent-hero {
+    min-height: 720px;
+    padding: 120px 20px 76px;
+  }
+  .prevent-hero h1 {
+    font-size: clamp(56px, 17vw, 96px);
+  }
+  .prevent-hero .section-label {
+    margin-bottom: 20px;
+  }
+  .prevent-hero .page-lead {
+    font-size: clamp(20px, 6vw, 28px);
+  }
+  .prevent-meta {
+    left: 20px;
+    right: 20px;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 8px;
+  }
+  .pillar h3 {
+    font-size: clamp(46px, 16vw, 70px);
+  }
+  .simple-page h1 {
+    font-size: clamp(48px, 15vw, 72px);
+  }
+  .simple-grid {
+    gap: 32px;
+  }
+  .support-form h2,
+  .support-info h2 {
+    font-size: clamp(30px, 9vw, 38px);
+  }
+}
